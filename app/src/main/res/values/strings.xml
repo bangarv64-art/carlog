@@ -1,0 +1,100 @@
+<resources>
+    <string name="app_name">FleetLog</string>
+    <string name="app_tagline">Offline Car Logbook &amp; Expenses</string>
+
+    <!-- Navigation Tabs -->
+    <string name="tab_log_sheet">Car Log Sheet</string>
+    <string name="tab_expenses">Petty Cash</string>
+
+    <!-- Header & Profiles -->
+    <string name="offline_badge">100% Offline</string>
+    <string name="switch_vehicle_cd">Switch vehicle and driver profile</string>
+    <string name="settings_cd">Backup and settings</string>
+    <string name="prev_month_cd">Previous month</string>
+    <string name="next_month_cd">Next month</string>
+    <string name="driver_not_set">Tap to set driver</string>
+
+    <!-- Summary KPIs -->
+    <string name="kpi_working_days">Working Days</string>
+    <string name="kpi_total_kms">Total KMs</string>
+    <string name="kpi_extra_hrs">Extra Hrs</string>
+    <string name="kpi_net_balance">Net Balance</string>
+    <string name="status_cash_in_hand">Cash in Hand</string>
+    <string name="status_payable_to_driver">Payable to Driver</string>
+    <string name="status_settled">Settled</string>
+
+    <!-- Log Sheet Actions -->
+    <string name="add_log_entry">Add Log</string>
+    <string name="edit_log_entry">Edit Log Entry</string>
+    <string name="new_log_entry">New Daily Log Entry</string>
+    <string name="download_log_pdf">Log PDF / Print</string>
+    <string name="download_log_csv">Log Excel / CSV</string>
+    <string name="empty_logs_title">No Car Logs Yet</string>
+    <string name="empty_logs_subtitle">Tap \"Add Log\" to record today\'s duty hours, odometer KMS, multi-stop route, and touch signature.</string>
+
+    <!-- Corporate Table Headers -->
+    <string name="col_date">DATE</string>
+    <string name="col_start_time">Starting\nTime</string>
+    <string name="col_close_time">Closing\nTime</string>
+    <string name="col_start_kms">Starting\nKMS</string>
+    <string name="col_close_kms">Closing\nKMS</string>
+    <string name="col_total_kms">Total\nKMS</string>
+    <string name="col_from">From</string>
+    <string name="col_to">To</string>
+    <string name="col_direction">Direction</string>
+    <string name="col_extra_hrs">Extra\nHrs</string>
+    <string name="col_remark">Remark</string>
+    <string name="col_sign">Sign</string>
+    <string name="row_total">TOTAL</string>
+
+    <!-- Log Entry Form -->
+    <string name="field_date">Date</string>
+    <string name="field_start_time">Starting Time</string>
+    <string name="field_close_time">Closing Time</string>
+    <string name="field_start_kms">Starting KMS</string>
+    <string name="field_close_kms">Closing KMS</string>
+    <string name="field_from">From</string>
+    <string name="field_to">To</string>
+    <string name="field_direction">Direction</string>
+    <string name="field_remark">Remark</string>
+    <string name="add_stop">+ Add Stop</string>
+    <string name="frequent_locations">Frequent Locations (tap to fill)</string>
+    <string name="add_location">+ Custom</string>
+    <string name="signature_section">Digital Signature (Offline)</string>
+    <string name="clear_signature">Clear</string>
+    <string name="save_signature">Save Signature</string>
+    <string name="error_closing_kms_less">Closing KMS cannot be less than Starting KMS</string>
+
+    <!-- Expense Actions -->
+    <string name="add_expense">Add Expense</string>
+    <string name="add_advance">Add Advance Received</string>
+    <string name="edit_expense">Edit Expense</string>
+    <string name="edit_advance">Edit Advance Received</string>
+    <string name="download_exp_pdf">Expense PDF / Print</string>
+    <string name="download_exp_csv">Expense Excel / CSV</string>
+    <string name="total_advance_received">Total Advance Received</string>
+    <string name="total_expenses_spent">Total Expenses Spent</string>
+    <string name="net_balance_label">Net Balance</string>
+    <string name="empty_expenses_title">No Expenses or Advances</string>
+    <string name="empty_expenses_subtitle">Record daily fuel, toll, parking, maintenance, or cash advance received for this month.</string>
+    <string name="attach_receipt">Attach Receipt Photo</string>
+    <string name="change_receipt">Change Photo</string>
+    <string name="remove_receipt">Remove</string>
+
+    <!-- Settings & Backup -->
+    <string name="settings_title">Offline Data &amp; Settings</string>
+    <string name="export_backup_json">Export Full Backup (.json)</string>
+    <string name="restore_backup_json">Restore Backup (.json)</string>
+    <string name="manage_profiles_title">Vehicles &amp; Drivers</string>
+    <string name="add_vehicle_profile">Add Vehicle / Driver</string>
+    <string name="edit_vehicle_profile">Edit Profile</string>
+
+    <!-- Common -->
+    <string name="save">Save</string>
+    <string name="cancel">Cancel</string>
+    <string name="delete">Delete</string>
+    <string name="close">Close</string>
+    <string name="print_action">Print / Save PDF</string>
+    <string name="save_pdf_action">Save PDF</string>
+    <string name="share_action">Share</string>
+</resources>

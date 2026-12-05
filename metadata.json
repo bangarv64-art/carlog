@@ -1,0 +1,6 @@
+{
+  "name": "FleetLog",
+  "description": "100% offline Daily Car Logbook and Petty Cash Expense Tracker with multi-vehicle profiles, touch signatures, receipt photo compression, and separate PDF/CSV exports.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
