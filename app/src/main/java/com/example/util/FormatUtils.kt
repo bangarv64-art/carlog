@@ -86,11 +86,48 @@ object FormatUtils {
         return "${parts[2]}/${parts[1]}/${parts[0].takeLast(2)}"
     }
 
+    const val STANDARD_DUTY_HOURS = 12.0
+
     fun formatDateFull(dateIso: String): String {
         val parts = dateIso.split("-")
         if (parts.size != 3) return dateIso
         val m = (parts[1].toIntOrNull() ?: 1).coerceIn(1, 12)
         return "${parts[2]} ${shortMonthNames[m - 1]} ${parts[0]}"
+    }
+
+    fun formatDayShortMonth(dateIso: String): String {
+        val parts = dateIso.split("-")
+        if (parts.size != 3) return dateIso
+        val m = (parts[1].toIntOrNull() ?: 1).coerceIn(1, 12)
+        val d = parts[2].toIntOrNull() ?: return dateIso
+        return "$d ${shortMonthNames[m - 1]}"
+    }
+
+    fun formatPageDateRange(dateIsos: List<String>, fallback: String = "-"): String {
+        val distinctSorted = dateIsos.filter { it.isNotBlank() }.distinct().sorted()
+        if (distinctSorted.isEmpty()) return fallback
+        val first = formatDayShortMonth(distinctSorted.first())
+        val last = formatDayShortMonth(distinctSorted.last())
+        return if (distinctSorted.size == 1 || first == last) first else "$first to $last"
+    }
+
+    fun isSunday(dateIso: String): Boolean {
+        val parts = dateIso.split("-")
+        if (parts.size != 3) return false
+        val y = parts[0].toIntOrNull() ?: return false
+        val m = (parts[1].toIntOrNull() ?: return false) - 1
+        val d = parts[2].toIntOrNull() ?: return false
+        val cal = Calendar.getInstance()
+        cal.clear()
+        cal.set(y, m, d)
+        return cal.get(Calendar.DAY_OF_WEEK) == Calendar.SUNDAY
+    }
+
+    fun countWorkingAndSundayDays(dateIsos: List<String>): Pair<Int, Int> {
+        val distinct = dateIsos.filter { it.isNotBlank() }.distinct()
+        val sundays = distinct.count { isSunday(it) }
+        val regular = distinct.size - sundays
+        return regular to sundays
     }
 
     fun parseTimeMinutes(time24: String): Int? {

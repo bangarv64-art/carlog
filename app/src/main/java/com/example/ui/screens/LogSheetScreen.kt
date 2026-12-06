@@ -140,11 +140,21 @@ fun LogSheetScreen(
 
     val displayedSummary = remember(filteredLogs, summary, isFiltering) {
         if (!isFiltering) summary
-        else summary.copy(
-            workingDays = filteredLogs.map { it.dateIso }.distinct().size,
-            totalKms = filteredLogs.sumOf { it.totalKms },
-            totalExtraHrs = filteredLogs.sumOf { it.extraHrs }
-        )
+        else {
+            val (regDays, sunDays) = FormatUtils.countWorkingAndSundayDays(filteredLogs.map { it.dateIso })
+            summary.copy(
+                workingDays = regDays,
+                sundayDutyDays = sunDays,
+                totalKms = filteredLogs.sumOf { it.totalKms },
+                totalExtraHrs = filteredLogs.sumOf { log ->
+                    FormatUtils.calculateDutyAndExtra(
+                        log.startingTime,
+                        log.closingTime,
+                        FormatUtils.STANDARD_DUTY_HOURS
+                    ).second
+                }
+            )
+        }
     }
 
     Column(
@@ -408,7 +418,7 @@ fun LogSheetScreen(
                             verticalAlignment = Alignment.CenterVertically
                         ) {
                             Text(
-                                text = "${if (isFiltering) "MATCHED" else "TOTAL"} (${displayedSummary.workingDays} Days)",
+                                text = "Working Days: ${displayedSummary.workingDays} | Sun: ${displayedSummary.sundayDutyDays}",
                                 style = MaterialTheme.typography.labelLarge.copy(
                                     color = fleetColors.tableTotalInk,
                                     fontWeight = FontWeight.Bold
@@ -589,7 +599,7 @@ private fun CorporateLogTable(
                             }
 
                             DataCell(
-                                text = log.remark.ifBlank { "-" },
+                                text = log.remark,
                                 width = COL_REMARK,
                                 align = TextAlign.Start
                             )
@@ -682,8 +692,8 @@ private fun CorporateLogTable(
                                 contentAlignment = Alignment.CenterStart
                             ) {
                                 Text(
-                                    text = "${if (isFiltered) "MATCHED TOTAL" else "TOTAL"}  (${summary.workingDays} Working Days)",
-                                    style = MaterialTheme.typography.labelLarge.copy(
+                                    text = "${if (isFiltered) "MATCHED  •  " else ""}Working Days: ${summary.workingDays} | Sunday Duty: ${summary.sundayDutyDays}",
+                                    style = MaterialTheme.typography.labelMedium.copy(
                                         color = fleetColors.tableTotalInk,
                                         fontWeight = FontWeight.Bold
                                     )

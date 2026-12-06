@@ -168,7 +168,7 @@ fun ProfileSwitcherDialog(
                                     overflow = TextOverflow.Ellipsis
                                 )
                                 Text(
-                                    text = "${profile.driverName.ifBlank { "Driver not set" }} • Std ${FormatUtils.formatExtraHoursDecimal(profile.standardDutyHours)}h/day",
+                                    text = profile.driverName.ifBlank { "Driver not set" },
                                     style = MaterialTheme.typography.labelSmall,
                                     color = MaterialTheme.colorScheme.onSurfaceVariant,
                                     maxLines = 1,
@@ -241,14 +241,11 @@ fun ProfileSwitcherDialog(
 fun ProfileEditorDialog(
     existing: VehicleProfile?,
     onDismiss: () -> Unit,
-    onSave: (id: Long, company: String, driver: String, vehicleNo: String, stdHours: Double) -> Unit
+    onSave: (id: Long, company: String, driver: String, vehicleNo: String) -> Unit
 ) {
     var companyName by remember { mutableStateOf(existing?.companyName ?: "PHA INDIA PVT. LTD.") }
     var driverName by remember { mutableStateOf(existing?.driverName ?: "") }
     var vehicleNo by remember { mutableStateOf(existing?.vehicleNo ?: "") }
-    var dutyHoursText by remember {
-        mutableStateOf(FormatUtils.formatExtraHoursDecimal(existing?.standardDutyHours ?: 12.0))
-    }
     var error by remember { mutableStateOf<String?>(null) }
 
     AlertDialog(
@@ -301,44 +298,15 @@ fun ProfileEditorDialog(
                         .fillMaxWidth()
                         .testTag("profile_vehicle_input")
                 )
-                Text(
-                    text = "Standard Daily Duty Hours (for Extra Hrs OT)",
-                    style = MaterialTheme.typography.labelMedium,
-                    color = MaterialTheme.colorScheme.onSurfaceVariant
-                )
-                Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-                    listOf("8", "10", "12").forEach { preset ->
-                        FilterChip(
-                            selected = dutyHoursText == preset,
-                            onClick = { dutyHoursText = preset },
-                            label = { Text("${preset}h") }
-                        )
-                    }
-                }
-                OutlinedTextField(
-                    value = dutyHoursText,
-                    onValueChange = { input ->
-                        if (input.isEmpty() || input.matches(Regex("^\\d*\\.?\\d*$"))) {
-                            dutyHoursText = input
-                            error = null
-                        }
-                    },
-                    label = { Text("Custom Hours / Day") },
-                    singleLine = true,
-                    keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Decimal),
-                    textStyle = MaterialTheme.typography.bodyLarge.copy(fontFamily = JetBrainsMonoFamily),
-                    modifier = Modifier.fillMaxWidth()
-                )
             }
         },
         confirmButton = {
             TextButton(
                 onClick = {
-                    val hrs = dutyHoursText.trim().toDoubleOrNull()
-                    when {
-                        vehicleNo.trim().isEmpty() -> error = "Please enter a Vehicle No."
-                        hrs == null || hrs <= 0.0 || hrs > 24.0 -> error = "Duty hours must be between 1 and 24."
-                        else -> onSave(existing?.id ?: 0L, companyName, driverName, vehicleNo, hrs)
+                    if (vehicleNo.trim().isEmpty()) {
+                        error = "Please enter a Vehicle No."
+                    } else {
+                        onSave(existing?.id ?: 0L, companyName, driverName, vehicleNo)
                     }
                 },
                 modifier = Modifier.testTag("save_profile_button")

@@ -47,6 +47,7 @@ enum class ExpenseFilter {
 
 data class MonthlySummary(
     val workingDays: Int = 0,
+    val sundayDutyDays: Int = 0,
     val totalKms: Double = 0.0,
     val totalExtraHrs: Double = 0.0,
     val totalAdvance: Double = 0.0,
@@ -153,9 +154,15 @@ class FleetLogViewModel(application: Application) : AndroidViewModel(application
     ) { head, data, isTable, expFilter ->
         val (profiles, active, ym, ready) = head
         val (logs, expenses, locations) = data
-        val workingDays = logs.map { it.dateIso }.distinct().size
+        val (workingDays, sundayDutyDays) = FormatUtils.countWorkingAndSundayDays(logs.map { it.dateIso })
         val totalKms = logs.sumOf { it.totalKms }
-        val totalExtra = logs.sumOf { it.extraHrs }
+        val totalExtra = logs.sumOf { log ->
+            FormatUtils.calculateDutyAndExtra(
+                log.startingTime,
+                log.closingTime,
+                FormatUtils.STANDARD_DUTY_HOURS
+            ).second
+        }
         val totalAdvance = expenses.filter { it.isAdvance }.sumOf { it.amount }
         val totalSpent = expenses.filter { !it.isAdvance }.sumOf { it.amount }
 
@@ -175,6 +182,7 @@ class FleetLogViewModel(application: Application) : AndroidViewModel(application
             locations = locations,
             summary = MonthlySummary(
                 workingDays = workingDays,
+                sundayDutyDays = sundayDutyDays,
                 totalKms = totalKms,
                 totalExtraHrs = totalExtra,
                 totalAdvance = totalAdvance,
@@ -237,8 +245,7 @@ class FleetLogViewModel(application: Application) : AndroidViewModel(application
         id: Long,
         companyName: String,
         driverName: String,
-        vehicleNo: String,
-        standardDutyHours: Double
+        vehicleNo: String
     ) {
         viewModelScope.launch {
             val cleaned = VehicleProfile(
@@ -246,7 +253,7 @@ class FleetLogViewModel(application: Application) : AndroidViewModel(application
                 companyName = companyName.trim().ifEmpty { "PHA INDIA PVT. LTD." },
                 driverName = driverName.trim(),
                 vehicleNo = vehicleNo.trim().uppercase(),
-                standardDutyHours = standardDutyHours.coerceIn(1.0, 24.0)
+                standardDutyHours = FormatUtils.STANDARD_DUTY_HOURS
             )
             if (id == 0L) {
                 val newId = repository.insertProfile(cleaned)
@@ -297,7 +304,7 @@ class FleetLogViewModel(application: Application) : AndroidViewModel(application
         val (durationMins, extraHrs) = FormatUtils.calculateDutyAndExtra(
             startingTime,
             closingTime,
-            profile.standardDutyHours
+            FormatUtils.STANDARD_DUTY_HOURS
         )
         val cleanedStops = stops
             .map { TripStop(it.from.trim(), it.to.trim()) }

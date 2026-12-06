@@ -385,8 +385,8 @@ fun FleetLogApp(viewModel: FleetLogViewModel = viewModel()) {
         ProfileEditorDialog(
             existing = editingProfile.second,
             onDismiss = { editingProfile = false to null },
-            onSave = { id, company, driver, vehicleNo, stdHours ->
-                viewModel.saveProfile(id, company, driver, vehicleNo, stdHours)
+            onSave = { id, company, driver, vehicleNo ->
+                viewModel.saveProfile(id, company, driver, vehicleNo)
                 editingProfile = false to null
             }
         )
@@ -396,7 +396,6 @@ fun FleetLogApp(viewModel: FleetLogViewModel = viewModel()) {
         LogEntryDialog(
             existing = editingLog.second,
             defaultDateIso = FormatUtils.defaultDateForMonth(uiState.selectedYear, uiState.selectedMonth),
-            standardDutyHours = uiState.activeProfile?.standardDutyHours ?: 12.0,
             savedLocations = uiState.locations,
             fetchSuggestedStartKms = { dateIso, excludeId ->
                 viewModel.getSuggestedStartingKms(dateIso, excludeId)

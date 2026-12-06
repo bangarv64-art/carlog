@@ -46,8 +46,7 @@ object ExportUtils {
                 "Company Name", profile.companyName,
                 "Driver Name", profile.driverName.ifBlank { "-" },
                 "Vehicle No.", profile.vehicleNo,
-                "Month", FormatUtils.formatMonthYear(year, month),
-                "Std Duty Hrs", FormatUtils.formatExtraHoursDecimal(profile.standardDutyHours)
+                "Month", FormatUtils.formatMonthYear(year, month)
             ).joinToString(",") { csvEscape(it) }
         )
         sb.appendLine()
@@ -93,9 +92,9 @@ object ExportUtils {
             sb.appendLine(row.joinToString(",") { csvEscape(it) })
         }
 
-        val workingDays = logs.map { it.dateIso }.distinct().size
+        val (workingDays, sundayDays) = FormatUtils.countWorkingAndSundayDays(logs.map { it.dateIso })
         val totalRow = listOf(
-            "TOTAL ($workingDays Days)",
+            "TOTAL (Working Days: $workingDays | Sunday Duty: $sundayDays)",
             "",
             "",
             "",

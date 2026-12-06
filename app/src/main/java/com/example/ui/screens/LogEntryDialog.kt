@@ -93,7 +93,6 @@ private val DIRECTION_PRESETS = listOf("To & Fro", "One Way", "Local", "Outstati
 fun LogEntryDialog(
     existing: CarLogEntry?,
     defaultDateIso: String,
-    standardDutyHours: Double,
     savedLocations: List<SavedLocation>,
     fetchSuggestedStartKms: suspend (String, Long) -> Double?,
     onAddLocation: (String) -> Unit,
@@ -156,8 +155,8 @@ fun LogEntryDialog(
         }
     }
 
-    val (dutyMins, extraHrs) = remember(startingTime, closingTime, standardDutyHours) {
-        FormatUtils.calculateDutyAndExtra(startingTime, closingTime, standardDutyHours)
+    val (dutyMins, extraHrs) = remember(startingTime, closingTime) {
+        FormatUtils.calculateDutyAndExtra(startingTime, closingTime, FormatUtils.STANDARD_DUTY_HOURS)
     }
 
     val startKmVal = startKmsText.toDoubleOrNull()
@@ -321,7 +320,7 @@ fun LogEntryDialog(
                     verticalAlignment = Alignment.CenterVertically
                 ) {
                     Text(
-                        text = "Duty: ${FormatUtils.formatDuration(dutyMins)} (Std ${FormatUtils.formatExtraHoursDecimal(standardDutyHours)}h)",
+                        text = "Duty: ${FormatUtils.formatDuration(dutyMins)}",
                         style = MaterialTheme.typography.labelMedium.copy(fontFamily = JetBrainsMonoFamily),
                         color = if (extraHrs > 0) fleetColors.onAmberContainer else MaterialTheme.colorScheme.onSurfaceVariant
                     )

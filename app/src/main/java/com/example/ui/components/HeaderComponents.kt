@@ -250,7 +250,7 @@ fun FleetTopHeader(
                     )
                     Spacer(Modifier.width(4.dp))
                     Text(
-                        text = "Offline • ${FormatUtils.formatExtraHoursDecimal(activeProfile?.standardDutyHours ?: 12.0)}h std",
+                        text = stringResource(R.string.offline_badge),
                         style = MaterialTheme.typography.labelSmall.copy(
                             color = fleetColors.onEmeraldContainer,
                             fontWeight = FontWeight.SemiBold
@@ -269,8 +269,8 @@ fun FleetTopHeader(
                 HeaderKpiCard(
                     modifier = Modifier.weight(0.95f),
                     icon = Icons.Outlined.CalendarMonth,
-                    label = "Days",
-                    value = "${summary.workingDays}",
+                    label = if (summary.sundayDutyDays > 0) "Work + Sun" else "Days",
+                    value = if (summary.sundayDutyDays > 0) "${summary.workingDays}+${summary.sundayDutyDays}S" else "${summary.workingDays}",
                     accent = MaterialTheme.colorScheme.primary,
                     bgColor = MaterialTheme.colorScheme.background,
                     borderColor = fleetColors.headerBorder
